@@ -6,6 +6,12 @@
 <meta name="robots" content="noindex">
 <title>Surjeteuse Juki MO-654DEN — prise en main</title>
 <!-- Version web de « Surjeteuse-prise-en-main.typ ». Garder les dossiers Photos et Videos à côté de ce fichier. -->
+<script>
+// Thème : choix mémorisé, sinon réglage de l’appareil
+(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}
+if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
+document.documentElement.dataset.theme=t})();
+</script>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light}
@@ -26,7 +32,7 @@ img{display:block;width:100%;height:auto}
 figcaption{text-align:center;margin-top:1.2mm}
 .rang{display:flex;justify-content:center;align-items:center;gap:5mm;margin:3.5mm 0}
 .ronds{list-style:none;padding:0}.ronds li{display:flex;align-items:center;gap:7mm;margin:1.6mm 0}
-.o{flex:none;width:3.6mm;height:3.6mm;border:.7pt solid #111;border-radius:50%;margin:0 1.2mm}.o.grand{width:6mm;height:6mm;margin:0}
+.o{flex:none;width:3.6mm;height:3.6mm;border:.7pt solid;border-radius:50%;margin:0 1.2mm}.o.grand{width:6mm;height:6mm;margin:0}
 .retrait{padding-left:8mm}.saut{margin-top:4mm}.c{text-align:center}
 .fils{display:flex;align-items:center;gap:7mm}.fils>div:first-child{flex:1}
 .acc{display:flex;align-items:center;gap:2mm}.acc>div{flex:1}
@@ -45,9 +51,43 @@ figcaption{text-align:center;margin-top:1.2mm}
 .tens{display:grid;grid-template-columns:37mm 37mm 7mm 1fr;gap:5mm 4mm;align-items:center;text-align:center;line-height:1.35}
 .schema{display:flex;align-items:center;gap:5mm}.schema svg{flex:none}
 .refs{font-size:8pt;margin-top:4mm}a{color:#0b57a4}
-.retour{max-width:210mm;margin:4mm auto -4mm;padding:0 3mm}
+.retour{max-width:210mm;margin:0;position:absolute;top:12px;left:5mm}
 .imprimer{position:fixed;right:5mm;bottom:5mm;z-index:9;font:600 11pt system-ui,sans-serif;padding:3mm 5mm;border:0;border-radius:2mm;background:#5b2a86;color:#fff;cursor:pointer;box-shadow:0 1px 5px #0005}
+.theme{position:absolute;top:2mm;right:3mm;z-index:9;width:44px;height:44px;padding:10px;border:0;border-radius:50%;background:none;color:#b36b00;cursor:pointer}
+.theme:hover{background:#8883}.theme svg{display:block;width:24px;height:24px}
+.theme .lune,[data-theme=dark] .theme .soleil{display:none}[data-theme=dark] .theme .lune{display:block}
+@media screen{
+ body{line-height:1.55}
+ .page{border-radius:3mm;box-shadow:0 1px 3px #0001,0 6px 24px #0000000f}
+ h1{letter-spacing:-.01em;line-height:1.25}
+ h2,.deux span{text-decoration:none}
+ h2{color:#5b2a86;margin:10mm 0 4mm;padding-bottom:1.5mm;border-bottom:1px solid #ddd6e6}
+ p,ul,ol{margin-block:2mm}li{margin-block:1.2mm}
+ small,figcaption{font-size:9.5pt;line-height:1.35}
+ .img,video{border-radius:2.5mm}
+ .rang{margin:6mm 0;gap:7mm}.cote{margin-block:4mm}figure.centre{margin-block:6mm}
+ .videos{margin:4mm 0 6mm}
+ .refs{font-size:9pt;line-height:1.5;overflow-wrap:anywhere}
+ .theme:focus-visible,.imprimer:focus-visible{outline:2px solid;outline-offset:2px}
+ [data-theme=dark] h2{color:#cdb0ec;border-color:#3b3446}
+ [data-theme=dark]{color-scheme:dark}
+ [data-theme=dark] body{background:#121015;color:#ece8f0}
+ [data-theme=dark] .page{background:#1e1b23;box-shadow:0 1px 6px #0008}
+ [data-theme=dark] :is(small,figcaption){color:#bdb6c6}
+ [data-theme=dark] :is(a,.video b){color:#8ab8f0}
+ [data-theme=dark] .theme{color:#ffd257}
+ [data-theme=dark] [stroke="#111"]{stroke:#ece8f0}
+ [data-theme=dark] [stroke="#fff"]{stroke:#1e1b23}
+ [data-theme=dark] [stroke="#245B83"]{stroke:#7db4dc}
+ [data-theme=dark] [stroke="#A66A36"]{stroke:#dda068}
+ [data-theme=dark] [stroke="red"]{stroke:#ff6b62}
+ [data-theme=dark] [style*="color:#0074d9"]{color:#6db3f7!important}
+ [data-theme=dark] [style*="color:#178030"]{color:#5fcb79!important}
+ [data-theme=dark] [style*="color:#A67C00"]{color:#e3b93c!important}
+ [data-theme=dark] [style*="color:#ff4136"]{color:#ff7a71!important}
+}
 @media screen and (max-width:700px){
+ body{padding-top:48px;font-size:12pt}.page{border-radius:0;box-shadow:none}h1{font-size:20pt}h2{font-size:15pt;margin-top:8mm}.cote:has(>figure[style*="--l:50mm"]){flex-direction:column;align-items:stretch}.cote>figure[style*="--l:50mm"]{align-self:center}.deux{gap:2mm}.deux:is(h2){font-size:14pt}.fils{gap:3mm}.fils .quatre{gap:2mm}.fils .acc{gap:1mm}.fils .acc>div:first-child{flex:none}.theme{top:2px;right:2mm}
  .page{margin:0 0 3mm;padding:6mm 5mm;min-height:0}
  .imprimer{display:none} header{flex-direction:column}.rang{flex-wrap:wrap}.videos{grid-template-columns:1fr 1fr;gap:3mm}
  .dec{padding-left:3mm}.regle{gap:3mm}.regle>div{min-width:0}.griffes i{width:14mm;margin-left:3mm}
@@ -59,7 +99,7 @@ figcaption{text-align:center;margin-top:1.2mm}
  body{font-size:10.4pt;line-height:1.38}figure.centre{width:75mm}.rang figure{width:calc(var(--l)*.93)}
  .page{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}
  .page+.page{break-before:page}
- .imprimer,.ecran,.retour,video{display:none!important}
+ .imprimer,.theme,.ecran,.retour,video{display:none!important}
  small.papier{display:inline}img.papier{display:block;border-radius:1.5mm}
  .videos{grid-template-columns:repeat(6,1fr);gap:3mm}
  a{color:inherit;text-decoration:none}
@@ -68,6 +108,7 @@ figcaption{text-align:center;margin-top:1.2mm}
 </head>
 <body>
 <p class="retour"><a href="../">← Accueil</a></p>
+<button class="theme" type="button" aria-label="Changer de thème"><svg class="soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg><svg class="lune" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11z"/></svg></button>
 <button class="imprimer" type="button" onclick="window.print()">Imprimer (A4)</button>
 <section class="page">
 <header><h1>Surjeteuse Juki <span style="white-space:nowrap">MO-654DEN</span><br>Prise en main</h1><figure class="" style="--l:62mm"><div class="img"><img src="Photos/00_Cours.jpg" alt="Le cours du 12 novembre 2026"></div><figcaption>Le cours du 12 novembre 2026</figcaption></figure></header>
@@ -159,6 +200,10 @@ figcaption{text-align:center;margin-top:1.2mm}
 <p class="refs">Références — <a href="https://www.jukihome.com/media/catalog/product/m/o/mo-654_654de_instruction_manual_hq_1.pdf">Notice Juki MO-654DEN</a> · <a href="https://schmetz.com/en/household-needles/knowledge/needle-systems-for-overlock-machines/">SCHMETZ</a> · <a href="https://www.amann-mettler.com/en/products/seraflock/">Mettler</a> · <a href="https://www.madeira.com/embroidery-solutions/service/support/embroidery-best-practice/how-to-use-water-soluble-embroidery-toppings">Madeira</a>.</p>
 </section>
 <script>
+document.querySelector(".theme").onclick=function(){
+ var d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;
+ try{localStorage.setItem("theme",t)}catch(e){}
+};
 // Une seule vidéo à la fois
 document.addEventListener("play",function(e){document.querySelectorAll("video").forEach(function(v){if(v!==e.target)v.pause()})},true);
 </script>
